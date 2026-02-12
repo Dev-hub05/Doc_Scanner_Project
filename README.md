@@ -63,20 +63,23 @@ The system is modularized into key functions:
 
 ## 4. Observations (Sample Runs)
 
-### Sample 1: Printed Text Document
+### Sample 1: doc1_printed.jpg (Textbook Page)
 
-- **Sampling**: At 128x128, 12pt font becomes indecipherable blocks.
-- **Quantization**: 4-bit quantization retains legibility but introduces noise in the paper background. 2-bit causes characters to thin out or merge.
+- **Context**: High-quality print with multi-column layout and diagrams.
+- **Sampling**: At 128x128, the small column text merges into gray lines. The diagram loses its sharpness.
+- **Quantization**: 4-bit (16 levels) preserves the text surprisingly well due to the high initial contrast, but the diagram's shading shows banding.
 
-### Sample 2: Scanned PDF Form
+### Sample 2: doc2_scanned.png (PDF Export Scan)
 
-- **Sampling**: Lines and boxes in forms break (aliasing) at lower resolutions.
-- **Quantization**: Faint grid lines disappear completely at 2-bit quantization used for compression.
+- **Context**: Digital-to-digital or flatbed scan. High contrast and clean white background.
+- **Sampling**: Because the text is sharp and heavy, it resists aliasing better than the printed sample at 256x256, but fails at 128x128.
+- **Quantization**: Banding is visible in the subtle 'off-white' background variations at 4-bit.
 
-### Sample 3: Mobile Photograph
+### Sample 3: doc3_camera.jpg (Mobile Camera Photo)
 
-- **Sampling**: Uneven lighting exacerbates resolution loss.
-- **Quantization**: Shadows become harsh bands (false contouring) at 4-bit depth.
+- **Context**: Natural lighting with perspective distortion and sensor noise.
+- **Sampling**: The combination of perspective thinning and low resolution (128x128) makes the tilted text almost impossible to recover.
+- **Quantization**: The natural light gradient across the page suffers most. At 2-bit, the shadow side of the document turns black, deleting all text in that region.
 
 ---
 
