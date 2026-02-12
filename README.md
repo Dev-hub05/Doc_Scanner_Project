@@ -23,10 +23,12 @@ This project simulates these degradations to determine the minimum viable qualit
 
 ### Image Acquisition & Sensing
 
-Document images are acquired via sensors (CCD/CMOS) that convert light intensity into digital signals. This process involves:
+Document images are acquired via sensors (CCD/CMOS) that convert light intensity into digital signals. In this project, we utilize a custom capture utility:
 
-1. **Sampling**: Discretizing the spatial coordinates (x, y) into a grid of pixels.
-2. **Quantization**: Discretizing the amplitude (intensity) of each pixel into integral values (gray levels).
+1. **Clipboard Capture**: Users can capture real-world documents using the `Print Screen` (PrtSc) button or by copying an existing image to the clipboard.
+2. **Setup**: The utility `capture_inputs.py` grabs the clipboard data and saves it to the `inputs/` folder.
+3. **Sampling**: Discretizing the spatial coordinates (x, y) into a grid of pixels.
+4. **Quantization**: Discretizing the amplitude (intensity) of each pixel into integral values (gray levels).
 
 ### Sampling (Resolution)
 
